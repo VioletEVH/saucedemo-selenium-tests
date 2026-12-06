@@ -1,0 +1,26 @@
+# 环境变量
+.env.*
+!.env.example
+
+# 虚拟环境
+.venv/
+
+#缓存
+__pycache__/
+.pytest_cache/
+
+# 练习文件
+cases.json
+check.py
+config.py
+derive.py
+exercise/
+failed.csv
+file_exercise.py
+graders.py
+hello_world.py
+main.py
+new_sel.py
+previous/
+sel-v2.py
+sel_demo.py
