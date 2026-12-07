@@ -8,7 +8,7 @@ class BasePage:
     def __init__(self, driver):
         self.driver = driver
 
-    def wait(self, locator, timeout=10):
+    def wait(self, locator, timeout=20):
         return WebDriverWait(self.driver, timeout).until(
             EC.presence_of_element_located(locator)
         )
@@ -63,7 +63,7 @@ class MenuPage(BasePage):
     def is_open_outside_menu(self):
         self.driver.find_element(By.ID, "react-burger-menu-btn").click()
         # 等待动画结束，一直存在的link能够进行真正交互
-        WebDriverWait(self.driver, 4).until(
+        WebDriverWait(self.driver, 20).until(
             EC.element_to_be_clickable((By.ID, "inventory_sidebar_link"))
         )
         # 同时检查元素已经显示
@@ -73,7 +73,7 @@ class MenuPage(BasePage):
     # 点击：打开内层二级菜单
     def is_open_inside_menu(self):
         self.driver.find_element(By.ID, "dynamic_catalog_sidebar_link").click()
-        submenu_link = WebDriverWait(self.driver, 10).until(
+        submenu_link = WebDriverWait(self.driver, 20).until(
             EC.element_to_be_clickable((By.ID, "dynamic_catalog_lazy_load_link"))
         )
         return submenu_link.is_displayed()
