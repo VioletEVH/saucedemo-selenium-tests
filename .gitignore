@@ -9,6 +9,10 @@
 __pycache__/
 .pytest_cache/
 
+# 测试报告
+allure-results/
+allure-report/
+
 # 练习文件
 cases.json
 check.py
